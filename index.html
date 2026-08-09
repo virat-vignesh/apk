@@ -10,6 +10,294 @@
 </head>
 
 <body>
+
+    <!-- Bakery Popup -->
+<div id="bakeryPopup" class="bakery-popup">
+  <div class="popup-overlay" onclick="closeBakeryPopup()"></div>
+
+  <div class="popup-box">
+    <button class="popup-close" onclick="closeBakeryPopup()">&times;</button>
+
+    <div class="popup-content">
+      <div class="popup-left">
+        <span class="popup-tag">🍰 Sweet Moments Start Here</span>
+        <h2>Order Your Favourite Cake!</h2>
+        <p>
+          Looking for a delicious cake for your special occasion?
+          Share your details and we'll get in touch with you.
+        </p>
+
+        <div class="popup-highlights">
+          <span>🎂 Freshly Baked</span>
+          <span>✨ Custom Cakes</span>
+          <span>❤️ Made With Love</span>
+        </div>
+      </div>
+
+      <div class="popup-form-area">
+        <h3>Get in Touch</h3>
+
+        <form id="bakeryForm">
+          <input 
+            type="text" 
+            name="name" 
+            placeholder="Your Name" 
+            required
+          >
+
+          <input 
+            type="tel" 
+            name="phone" 
+            placeholder="Mobile Number" 
+            required
+          >
+
+          <input 
+            type="email" 
+            name="email" 
+            placeholder="Email Address"
+          >
+
+          <select name="occasion" required>
+            <option value="">Select Occasion</option>
+            <option>Birthday</option>
+            <option>Wedding</option>
+            <option>Anniversary</option>
+            <option>Baby Shower</option>
+            <option>Custom Cake</option>
+            <option>Other</option>
+          </select>
+
+          <textarea 
+            name="message" 
+            placeholder="Tell us what you're looking for..."
+            rows="3"
+          ></textarea>
+
+          <button type="submit" class="popup-submit">
+            🎂 Enquire Now
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Popup Background */
+.bakery-popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+}
+
+.popup-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+/* Popup Box */
+.popup-box {
+  position: relative;
+  width: 90%;
+  max-width: 850px;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  z-index: 2;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: popupShow 0.4s ease;
+}
+
+@keyframes popupShow {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Close */
+.popup-close {
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #333;
+  font-size: 25px;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+/* Content */
+.popup-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Left Side */
+.popup-left {
+  padding: 50px 40px;
+  background: linear-gradient(135deg, #6b1d24, #9b3039);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.popup-tag {
+  font-size: 14px;
+  margin-bottom: 15px;
+  color: #ffd98a;
+  font-weight: bold;
+}
+
+.popup-left h2 {
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 0 0 15px;
+}
+
+.popup-left p {
+  font-size: 15px;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.popup-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+/* Form */
+.popup-form-area {
+  padding: 40px;
+  background: #fff;
+}
+
+.popup-form-area h3 {
+  margin: 0 0 20px;
+  color: #6b1d24;
+  font-size: 25px;
+}
+
+.popup-form-area input,
+.popup-form-area select,
+.popup-form-area textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  margin-bottom: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.popup-form-area input:focus,
+.popup-form-area select:focus,
+.popup-form-area textarea:focus {
+  border-color: #9b3039;
+}
+
+.popup-form-area textarea {
+  resize: none;
+}
+
+/* Button */
+.popup-submit {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #c68a2b;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.popup-submit:hover {
+  background: #a86f1d;
+  transform: translateY(-2px);
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+
+  .popup-box {
+    width: 92%;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .popup-content {
+    grid-template-columns: 1fr;
+  }
+
+  .popup-left {
+    padding: 30px 25px;
+  }
+
+  .popup-left h2 {
+    font-size: 28px;
+  }
+
+  .popup-highlights {
+    display: none;
+  }
+
+  .popup-form-area {
+    padding: 25px;
+  }
+}
+</style>
+
+<script>
+function openBakeryPopup() {
+  document.getElementById("bakeryPopup").style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+function closeBakeryPopup() {
+  document.getElementById("bakeryPopup").style.display = "none";
+  document.body.style.overflow = "";
+}
+
+/* Show popup after 5 seconds */
+setTimeout(function() {
+  openBakeryPopup();
+}, 5000);
+
+/* Form submission */
+document.getElementById("bakeryForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  alert("Thank you! Our bakery team will contact you shortly.");
+  closeBakeryPopup();
+});
+</script>
+
+
     <!-- Section Header -->
     <header>
         <div class="navbar-wrapper">
@@ -262,7 +550,7 @@
                 <div class="carousel-track">
 
                     <!-- Slide 1 -->
-                    <div class="slide">
+                    <div class="slide" style="background-image: url(image/img/bg1.png);">
                         <div class="hero-content">
                             <h1>Fresh Cakes, Delicious Pastries & Bakery Delights Since 2009</h1>
 
@@ -272,16 +560,16 @@
                                 breads, and festive treats.
                             </p>
 
-                            <a href="contact.html" class="btn1">Order Now</a>
+                            <a href="contact.html" class="btn1">Book Now</a>
                         </div>
 
                         <div class="hero-image">
-                            <img src="image/img/logo1.png" alt="APK Pastries">
+                            <img src="image/img/mascot2.png" alt="APK Pastries">
                         </div>
                     </div>
 
                     <!-- Slide 2 -->
-                    <div class="slide">
+                    <div class="slide" style="background-image: url(image/img/bg1.png);">
                         <div class="hero-content">
                             <h1>Custom Cakes For Every Celebration</h1>
 
@@ -290,16 +578,16 @@
                                 quality ingredients.
                             </p>
 
-                            <a href="contact.html" class="btn1">View Cakes</a>
+                            <a href="contact.html" class="btn1">Book Now</a>
                         </div>
 
                         <div class="hero-image">
-                            <img src="image/img/logo1.png" alt="">
+                            <img src="image/img/mass.png" alt="">
                         </div>
                     </div>
 
                     <!-- Slide 3 -->
-                    <div class="slide">
+                    <div class="slide" style="background-image: url(image/img/bg1.png);">
                         <div class="hero-content">
                             <h1>Fresh Bakery Items Everyday</h1>
 
@@ -308,11 +596,11 @@
                                 day.
                             </p>
 
-                            <a href="contact.html" class="btn1">Explore Menu</a>
+                            <a href="contact.html" class="btn1">Book Now</a>
                         </div>
 
                         <div class="hero-image">
-                            <img src="image/img/logo1.png" alt="">
+                            <img src="image/img/mascot1.png" alt="">
                         </div>
                     </div>
 
@@ -414,149 +702,7 @@
             </div>
         </div>
 
-        <!-- Section Partner -->
-        <!-- <div class="section-partner">
-            <div class="hero-container">
-                <div class="card card-partner animation-box anim-normal anim-delay-sm" data-animation="fade-left">
-                    <div class="partner-spacer"></div>
-                    <div class="row row-cols-lg-2 row-cols-1 align-items-center px-5 position-relative z-2">
-                        <div class="col">
-                            <div class="d-flex flex-column justify-content-start pe-lg-3 pe-0">
-                                <h3 class="title-heading">Powering Success for Top Brands</h3>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="d-flex flex-column ps-lg-3 ps-0">
-                                <p>
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. In ex ligula, varius at
-                                    rutrum et, finibus sed felis.
-                                    Quisque eget tincidunt lectus. Sed quis diam sed neque mattis feugiat.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiperPartner-layout">
-                        <div class="swiperPartner-overlay">
-                            <div class="spacer"></div>
-                        </div>
-                        <div class="swiperPartner-container">
-                            <div class="swiper swiperPartner">
-                                <div class="swiper-wrapper">
-                                    <div class="swiper-slide">
-                                        <a href="#">
-                                            <div class="partner-slide">
-                                                <img src="./image/client-7.png" alt="Client"
-                                                    class="partner-logo img-fluid">
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <a href="#">
-                                            <div class="partner-slide">
-                                                <img src="./image/client-6.png" alt="Client"
-                                                    class="partner-logo img-fluid">
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <a href="#">
-                                            <div class="partner-slide">
-                                                <img src="./image/client-8.png" alt="Client"
-                                                    class="partner-logo img-fluid">
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <a href="#">
-                                            <div class="partner-slide">
-                                                <img src="./image/client-2.png" alt="Client"
-                                                    class="partner-logo img-fluid">
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <a href="#">
-                                            <div class="partner-slide">
-                                                <img src="./image/client-1.png" alt="Client"
-                                                    class="partner-logo img-fluid">
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <a href="#">
-                                            <div class="partner-slide">
-                                                <img src="./image/client-3.png" alt="Client"
-                                                    class="partner-logo img-fluid">
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <a href="#">
-                                            <div class="partner-slide">
-                                                <img src="./image/client-5.png" alt="Client"
-                                                    class="partner-logo img-fluid">
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <a href="#">
-                                            <div class="partner-slide">
-                                                <img src="./image/client-4.png" alt="Client"
-                                                    class="partner-logo img-fluid">
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <a href="#">
-                                            <div class="partner-slide">
-                                                <img src="./image/client-7.png" alt="Client"
-                                                    class="partner-logo img-fluid">
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <div class="partner-slide">
-                                            <img src="./image/client-6.png" alt="Client" class="partner-logo img-fluid">
-                                        </div>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <div class="partner-slide">
-                                            <img src="./image/client-8.png" alt="Client" class="partner-logo img-fluid">
-                                        </div>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <div class="partner-slide">
-                                            <img src="./image/client-2.png" alt="Client" class="partner-logo img-fluid">
-                                        </div>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <div class="partner-slide">
-                                            <img src="./image/client-1.png" alt="Client" class="partner-logo img-fluid">
-                                        </div>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <div class="partner-slide">
-                                            <img src="./image/client-3.png" alt="Client" class="partner-logo img-fluid">
-                                        </div>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <div class="partner-slide">
-                                            <img src="./image/client-5.png" alt="Client" class="partner-logo img-fluid">
-                                        </div>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <div class="partner-slide">
-                                            <img src="./image/client-4.png" alt="Client" class="partner-logo img-fluid">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div> -->
-
+     
         <!-- Section Why Choose Us -->
         <div class="section">
             <div class="hero-container">
@@ -569,7 +715,7 @@
                                     <div class="chooseus-spacer above"></div>
                                     <div class="chooseus-icon-layout">
                                         <div class="chooseus-icon">
-                                            <img src="./image/Icon-2.png" alt="Why Choose Us Icon" class="img-fluid">
+                                            <img src="/image/img/New folder/1.png" alt="Why Choose Us Icon" class="img-fluid">
                                         </div>
                                     </div>
                                     <div class="chooseus-spacer below"></div>
@@ -589,7 +735,7 @@
                                     <div class="chooseus-spacer above"></div>
                                     <div class="chooseus-icon-layout">
                                         <div class="chooseus-icon">
-                                            <img src="./image/icon-1.png" alt="Why Choose Us Icon" class="img-fluid">
+                                            <img src="/image/img/New folder/2.png" alt="Why Choose Us Icon" class="img-fluid">
                                         </div>
                                     </div>
                                     <div class="chooseus-spacer below"></div>
@@ -610,7 +756,7 @@
                                     <div class="chooseus-spacer above"></div>
                                     <div class="chooseus-icon-layout">
                                         <div class="chooseus-icon">
-                                            <img src="./image/Icon-3.png" alt="Why Choose Us Icon" class="img-fluid">
+                                            <img src="./image/img/New folder/3.png" alt="Why Choose Us Icon" class="img-fluid">
                                         </div>
                                     </div>
                                     <div class="chooseus-spacer below"></div>
@@ -649,7 +795,7 @@
                                 </p>
                             </div>
                             <div class="image-container">
-                                <img src="./image/dummy-img-600x400.jpg" alt="Why Choose Us Image" class="chooseus-img">
+                                <img src="./image/img/aboutcake.png" alt="Why Choose Us Image" class="chooseus-img">
                                 <div class="card-chooseus-cta-layout">
                                     <div class="chooseus-cta-spacer"></div>
                                     <div class="d-flex flex-column align-items-end">
@@ -681,7 +827,7 @@
                     <div class="guide-content animation-box anim-normal anim-delay-sm" data-animation="fade-up">
                         <div class="guide-video-container">
                             <button class="request-loader"
-                                data-video="https://www.youtube.com/embed/VhBl3dHT5SY?autoplay=1"><i
+                                data-video="image/img/apkvid.mp4"><i
                                     class="fa-solid fa-play"></i></button>
                             <p>
                                 See our works
@@ -720,7 +866,7 @@
                                         <div>
                                             <div class="service-icon-wrapper">
                                                 <div class="service-icon">
-                                                    <img src="./image/Icon-7.png" alt="Service Icon" class="img-fluid">
+                                                    <img src="/image/img/New folder/1.png" alt="Service Icon" class="img-fluid">
                                                 </div>
                                             </div>
                                         </div>
@@ -743,14 +889,14 @@
                             </div>
                             <div class="col">
                                 <div class="card card-service animation-box anim-normal anim-delay-sm"
-                                    data-animation="fade-right">
+                                    data-animation="fade-right" >
                                     <div
-                                        class="d-flex flex-row justify-content-between gspace-2 gspace-md-3 align-items-center">
-                                        <div>
+                                        class="d-flex flex-row justify-content-between gspace-2 gspace-md-3 align-items-center" >
+                                        <div >
                                             <div class="service-icon-wrapper">
                                                 <div class="service-icon">
-                                                    <img src="./image/digital-marketing-icons-F4LJ4W8.png"
-                                                        alt="Service Icon" class="img-fluid">
+                                                    <img src="/image/img/New folder/2.png"
+                                                        alt="Service Icon" class="img-fluid" >
                                                 </div>
                                             </div>
                                         </div>
@@ -778,7 +924,7 @@
                                         <div>
                                             <div class="service-icon-wrapper">
                                                 <div class="service-icon">
-                                                    <img src="./image/Icon-8.png" alt="Service Icon" class="img-fluid">
+                                                    <img src="/image/img/New folder/6.png" alt="Service Icon" class="img-fluid">
                                                 </div>
                                             </div>
                                         </div>
@@ -807,7 +953,7 @@
                                         <div>
                                             <div class="service-icon-wrapper">
                                                 <div class="service-icon">
-                                                    <img src="./image/Icon-5.png" alt="Service Icon" class="img-fluid">
+                                                    <img src="/image/img/New folder/5.png" alt="Service Icon" class="img-fluid">
                                                 </div>
                                             </div>
                                         </div>
@@ -836,7 +982,7 @@
                                         <div>
                                             <div class="service-icon-wrapper">
                                                 <div class="service-icon">
-                                                    <img src="./image/Icon-6.png" alt="Service Icon" class="img-fluid">
+                                                    <img src="/image/img/New folder/7.png" alt="Service Icon" class="img-fluid">
                                                 </div>
                                             </div>
                                         </div>
@@ -864,7 +1010,7 @@
                                         <div>
                                             <div class="service-icon-wrapper">
                                                 <div class="service-icon">
-                                                    <img src="./image/Icon-4.png" alt="Service Icon" class="img-fluid">
+                                                    <img src="/image/img/New folder/8.png" alt="Service Icon" class="img-fluid">
                                                 </div>
                                             </div>
                                         </div>
@@ -1077,7 +1223,7 @@
         <div class="section">
             <div class="hero-container">
                 <div class="d-flex flex-column gspace-5">
-                    <div class="d-flex flex-column flex-lg-row gspace-5">
+                    <!-- <div class="d-flex flex-column flex-lg-row gspace-5">
                         <div class="testimonial-reviewer-container">
                             <div class="testimonial-header-wrapper animation-box anim-fast anim-delay-none"
                                 data-animation="fade-down">
@@ -1148,7 +1294,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
                     <div class="d-flex flex-column">
                         <div class="overflow-hidden">
                             <div class="swiper swiperTestimonial">
@@ -1164,20 +1310,20 @@
                                             </div>
                                             <div class="d-flex flex-row align-items-center justify-content-between">
                                                 <div class="d-flex flex-row gspace-2">
-                                                    <div class="testimonial-image">
+                                                    <!-- <div class="testimonial-image">
                                                         <img src="./image/dummy-img-400x400.jpg" alt="Testimonial Image"
                                                             class="img-fluid">
-                                                    </div>
+                                                    </div> -->
                                                     <div class="d-flex flex-column">
-                                                        <span class="profile-name">Emma Richard</span>
-                                                        <p class="profile-info">CEO Nexatech</p>
+                                                        <span class="profile-name">ABHISHEK B S</span>
+                                                       
                                                     </div>
                                                 </div>
                                                 <i class="fa-solid fa-3x fa-quote-right accent-color"></i>
                                             </div>
                                             <p class="testimonial-description">
-                                                “Marko completely transformed our online presence! Their digital
-                                                marketing strategies helped us double our revenue in just six months.”
+                                                "We had a wonderful experience at Amma Pastry Karnataka! The staff welcomed us warmly and made us feel good. A special thanks to Ms.VINUTHA for her detailed explanation about fondant cakes, her patience and knowledge truly made our visit great. Keep up the great work!"
+
                                             </p>
                                         </div>
                                     </div>
@@ -1192,21 +1338,16 @@
                                             </div>
                                             <div class="d-flex flex-row align-items-center justify-content-between">
                                                 <div class="d-flex flex-row gspace-2">
-                                                    <div class="testimonial-image">
-                                                        <img src="./image/dummy-img-400x400.jpg" alt="Testimonial Image"
-                                                            class="img-fluid">
-                                                    </div>
+                                                    
                                                     <div class="d-flex flex-column">
-                                                        <span class="profile-name">David Mont</span>
-                                                        <p class="profile-info">Marketing Director</p>
+                                                        <span class="profile-name">Rakshith Gowda</span>
+                                                        
                                                     </div>
                                                 </div>
                                                 <i class="fa-solid fa-3x fa-quote-right accent-color"></i>
                                             </div>
                                             <p class="testimonial-description">
-                                                “We've worked with many agencies before, but Marko stands out. Their
-                                                data-driven approach and creative solutions gave us an edge over
-                                                competitors.”
+                                               A very nice place you get a variety of options. They have one of the best cookies and cakes. Please do consider visiting the place.
                                             </p>
                                         </div>
                                     </div>
@@ -1221,20 +1362,16 @@
                                             </div>
                                             <div class="d-flex flex-row align-items-center justify-content-between">
                                                 <div class="d-flex flex-row gspace-2">
-                                                    <div class="testimonial-image">
-                                                        <img src="./image/dummy-img-400x400.jpg" alt="Testimonial Image"
-                                                            class="img-fluid">
-                                                    </div>
+                                                    
                                                     <div class="d-flex flex-column">
-                                                        <span class="profile-name">Sophia Lewis</span>
-                                                        <p class="profile-info">Founder</p>
+                                                        <span class="profile-name">shiva prasad</span>
+                                                       
                                                     </div>
                                                 </div>
                                                 <i class="fa-solid fa-3x fa-quote-right accent-color"></i>
                                             </div>
                                             <p class="testimonial-description">
-                                                “From SEO to paid ads, Marko nailed every aspect of our campaign. Our
-                                                website traffic skyrocketed, and lead generation has never been better!”
+                                                Really good place for cakes or pastries for birthday occasions it might be a bit costly if you choose design cakes but the quality is amazing I highly recommend this place the store at Annapoorneswari Nagar, Nagharbhavi.
                                             </p>
                                         </div>
                                     </div>
@@ -1249,20 +1386,16 @@
                                             </div>
                                             <div class="d-flex flex-row align-items-center justify-content-between">
                                                 <div class="d-flex flex-row gspace-2">
-                                                    <div class="testimonial-image">
-                                                        <img src="./image/dummy-img-400x400.jpg" alt="Testimonial Image"
-                                                            class="img-fluid">
-                                                    </div>
+                                                    
                                                     <div class="d-flex flex-column">
-                                                        <span class="profile-name">James Peterson</span>
-                                                        <p class="profile-info">COO, BrightWave</p>
+                                                        <span class="profile-name">Harshitha Gowda</span>
+                                                     
                                                     </div>
                                                 </div>
                                                 <i class="fa-solid fa-3x fa-quote-right accent-color"></i>
                                             </div>
                                             <p class="testimonial-description">
-                                                “Highly professional and results-oriented. Marko's expertise in branding
-                                                and content marketing helped us build a strong online identity.”
+                                                Amma's is our go-to for celebrations! We grabbed a blueberry pastry and a chocolate cake for a friend's birthday. The pastries were delicious, super moist, and creamy, and the prices are unbeatable for such good quality and freshness. You always find something for everyone, and the staff (at this outlet) were quick and helpful!
                                             </p>
                                         </div>
                                     </div>
@@ -1277,20 +1410,16 @@
                                             </div>
                                             <div class="d-flex flex-row align-items-center justify-content-between">
                                                 <div class="d-flex flex-row gspace-2">
-                                                    <div class="testimonial-image">
-                                                        <img src="./image/dummy-img-400x400.jpg" alt="Testimonial Image"
-                                                            class="img-fluid">
-                                                    </div>
+
                                                     <div class="d-flex flex-column">
-                                                        <span class="profile-name">Emma Richard</span>
-                                                        <p class="profile-info">CEO Nexatech</p>
+                                                        <span class="profile-name">supriya bs</span>
+                                                        
                                                     </div>
                                                 </div>
                                                 <i class="fa-solid fa-3x fa-quote-right accent-color"></i>
                                             </div>
                                             <p class="testimonial-description">
-                                                “Marko completely transformed our online presence! Their digital
-                                                marketing strategies helped us double our revenue in just six months.”
+                                               We recently customized a chocolate almond cake, and it turned out really well. The packing was excellent—very well organized and secure, ensuring the cake didn’t get spoiled. The staff was very polite, delivery was on time, and the taste was delicious. Overall, a great experience😊
                                             </p>
                                         </div>
                                     </div>
@@ -1305,80 +1434,21 @@
                                             </div>
                                             <div class="d-flex flex-row align-items-center justify-content-between">
                                                 <div class="d-flex flex-row gspace-2">
-                                                    <div class="testimonial-image">
-                                                        <img src="./image/dummy-img-400x400.jpg" alt="Testimonial Image"
-                                                            class="img-fluid">
-                                                    </div>
+                                                    
                                                     <div class="d-flex flex-column">
-                                                        <span class="profile-name">David Mont</span>
-                                                        <p class="profile-info">Marketing Director</p>
+                                                        <span class="profile-name">Arjun T R</span>
+                                                       
                                                     </div>
                                                 </div>
                                                 <i class="fa-solid fa-3x fa-quote-right accent-color"></i>
                                             </div>
                                             <p class="testimonial-description">
-                                                “We've worked with many agencies before, but Marko stands out. Their
-                                                data-driven approach and creative solutions gave us an edge over
-                                                competitors.”
+                                               Another thing I really like about this place is their cream buns—they come in vanilla, strawberry, and blueberry flavors, and all of them are delicious. It’s a classic spot that has maintained its charm over time.
+The bread here is also excellent—fresh, soft, and of great quality, which really adds to the overall experience.
                                             </p>
                                         </div>
                                     </div>
-                                    <div class="swiper-slide">
-                                        <div class="card card-testimonial">
-                                            <div class="stars">
-                                                <i class="fa-solid fa-star"></i>
-                                                <i class="fa-solid fa-star"></i>
-                                                <i class="fa-solid fa-star"></i>
-                                                <i class="fa-solid fa-star"></i>
-                                                <i class="fa-solid fa-star"></i>
-                                            </div>
-                                            <div class="d-flex flex-row align-items-center justify-content-between">
-                                                <div class="d-flex flex-row gspace-2">
-                                                    <div class="testimonial-image">
-                                                        <img src="./image/dummy-img-400x400.jpg" alt="Testimonial Image"
-                                                            class="img-fluid">
-                                                    </div>
-                                                    <div class="d-flex flex-column">
-                                                        <span class="profile-name">Sophia Lewis</span>
-                                                        <p class="profile-info">Founder</p>
-                                                    </div>
-                                                </div>
-                                                <i class="fa-solid fa-3x fa-quote-right accent-color"></i>
-                                            </div>
-                                            <p class="testimonial-description">
-                                                “From SEO to paid ads, Marko nailed every aspect of our campaign. Our
-                                                website traffic skyrocketed, and lead generation has never been better!”
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="swiper-slide">
-                                        <div class="card card-testimonial">
-                                            <div class="stars">
-                                                <i class="fa-solid fa-star"></i>
-                                                <i class="fa-solid fa-star"></i>
-                                                <i class="fa-solid fa-star"></i>
-                                                <i class="fa-solid fa-star"></i>
-                                                <i class="fa-solid fa-star"></i>
-                                            </div>
-                                            <div class="d-flex flex-row align-items-center justify-content-between">
-                                                <div class="d-flex flex-row gspace-2">
-                                                    <div class="testimonial-image">
-                                                        <img src="./image/dummy-img-400x400.jpg" alt="Testimonial Image"
-                                                            class="img-fluid">
-                                                    </div>
-                                                    <div class="d-flex flex-column">
-                                                        <span class="profile-name">James Peterson</span>
-                                                        <p class="profile-info">COO, BrightWave</p>
-                                                    </div>
-                                                </div>
-                                                <i class="fa-solid fa-3x fa-quote-right accent-color"></i>
-                                            </div>
-                                            <p class="testimonial-description">
-                                                “Highly professional and results-oriented. Marko's expertise in branding
-                                                and content marketing helped us build a strong online identity.”
-                                            </p>
-                                        </div>
-                                    </div>
+                               
                                 </div>
                             </div>
                         </div>
@@ -1518,7 +1588,7 @@
 
 
         <!-- Section Newsletter -->
-        <div class="section">
+        <!-- <div class="section">
             <div class="hero-container">
                 <div class="newsletter-wrapper">
                     <div class="newsletter-layout">
@@ -1560,7 +1630,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> -->
 
         <!-- Section Blog -->
         <!-- <div class="section">
@@ -1653,7 +1723,7 @@
         <i class="fab fa-whatsapp"></i>
     </a>
 
-    <a href="https://instagram.com/yourusername" target="_blank" class="instagram" aria-label="Instagram">
+    <a href="https://www.instagram.com/apksince_2009?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="instagram" aria-label="Instagram">
         <i class="fab fa-instagram"></i>
     </a>
 
@@ -1730,7 +1800,7 @@
                                                     </a>
                                                 </div>
                                                 <div class="social-item-wrapper">
-                                                    <a href="https://instagram.com" class="social-item">
+                                                    <a href="https://www.instagram.com/apksince_2009?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="social-item">
                                                         <i class="fa-brands fa-instagram"></i>
                                                     </a>
                                                 </div>
