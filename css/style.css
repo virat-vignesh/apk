@@ -6438,3 +6438,24 @@ body.lightmode .accordion-button:not(.collapsed)::after {
                 font-size: 13px;
             }
         }
+        .gal{
+            border: 1px solid orange;
+            border-radius: 25px;
+        }
+
+        .testimonial-prev,
+.testimonial-next {
+    width: 40px;
+    height: 40px;
+}
+
+.testimonial-prev::after,
+.testimonial-next::after {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.swiperTestimonial {
+    position: relative;
+    padding-bottom: 60px;
+}

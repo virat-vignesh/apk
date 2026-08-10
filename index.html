@@ -12,290 +12,273 @@
 <body>
 
     <!-- Bakery Popup -->
-<div id="bakeryPopup" class="bakery-popup">
-  <div class="popup-overlay" onclick="closeBakeryPopup()"></div>
+    <div id="bakeryPopup" class="bakery-popup">
+        <div class="popup-overlay" onclick="closeBakeryPopup()"></div>
 
-  <div class="popup-box">
-    <button class="popup-close" onclick="closeBakeryPopup()">&times;</button>
+        <div class="popup-box">
+            <button class="popup-close" onclick="closeBakeryPopup()">&times;</button>
 
-    <div class="popup-content">
-      <div class="popup-left">
-        <span class="popup-tag">🍰 Sweet Moments Start Here</span>
-        <h2>Order Your Favourite Cake!</h2>
-        <p>
-          Looking for a delicious cake for your special occasion?
-          Share your details and we'll get in touch with you.
-        </p>
+            <div class="popup-content">
+                <div class="popup-left">
+                    <span class="popup-tag">🍰 Sweet Moments Start Here</span>
+                    <h2>Order Your Favourite Cake!</h2>
+                    <p>
+                        Looking for a delicious cake for your special occasion?
+                        Share your details and we'll get in touch with you.
+                    </p>
 
-        <div class="popup-highlights">
-          <span>🎂 Freshly Baked</span>
-          <span>✨ Custom Cakes</span>
-          <span>❤️ Made With Love</span>
+                    <div class="popup-highlights">
+                        <span>🎂 Freshly Baked</span>
+                        <span>✨ Custom Cakes</span>
+                        <span>❤️ Made With Love</span>
+                    </div>
+                </div>
+
+                <div class="popup-form-area">
+                    <h3>Get in Touch</h3>
+
+                    <form id="bakeryForm">
+                        <input type="text" name="name" placeholder="Your Name" required>
+
+                        <input type="tel" name="phone" placeholder="Mobile Number" required>
+
+                        <input type="email" name="email" placeholder="Email Address">
+
+                        <select name="occasion" required>
+                            <option value="">Select Occasion</option>
+                            <option>Birthday</option>
+                            <option>Wedding</option>
+                            <option>Anniversary</option>
+                            <option>Baby Shower</option>
+                            <option>Custom Cake</option>
+                            <option>Other</option>
+                        </select>
+
+                        <textarea name="message" placeholder="Tell us what you're looking for..." rows="3"></textarea>
+
+                        <button type="submit" class="popup-submit">
+                            🎂 Enquire Now
+                        </button>
+                    </form>
+                </div>
+            </div>
         </div>
-      </div>
-
-      <div class="popup-form-area">
-        <h3>Get in Touch</h3>
-
-        <form id="bakeryForm">
-          <input 
-            type="text" 
-            name="name" 
-            placeholder="Your Name" 
-            required
-          >
-
-          <input 
-            type="tel" 
-            name="phone" 
-            placeholder="Mobile Number" 
-            required
-          >
-
-          <input 
-            type="email" 
-            name="email" 
-            placeholder="Email Address"
-          >
-
-          <select name="occasion" required>
-            <option value="">Select Occasion</option>
-            <option>Birthday</option>
-            <option>Wedding</option>
-            <option>Anniversary</option>
-            <option>Baby Shower</option>
-            <option>Custom Cake</option>
-            <option>Other</option>
-          </select>
-
-          <textarea 
-            name="message" 
-            placeholder="Tell us what you're looking for..."
-            rows="3"
-          ></textarea>
-
-          <button type="submit" class="popup-submit">
-            🎂 Enquire Now
-          </button>
-        </form>
-      </div>
     </div>
-  </div>
-</div>
 
-<style>
-/* Popup Background */
-.bakery-popup {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  align-items: center;
-  justify-content: center;
-  font-family: Arial, sans-serif;
-}
+    <style>
+        /* Popup Background */
+        .bakery-popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+        }
 
-.popup-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(4px);
-}
+        .popup-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(4px);
+        }
 
-/* Popup Box */
-.popup-box {
-  position: relative;
-  width: 90%;
-  max-width: 850px;
-  background: #fff;
-  border-radius: 20px;
-  overflow: hidden;
-  z-index: 2;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-  animation: popupShow 0.4s ease;
-}
+        /* Popup Box */
+        .popup-box {
+            position: relative;
+            width: 90%;
+            max-width: 850px;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            z-index: 2;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: popupShow 0.4s ease;
+        }
 
-@keyframes popupShow {
-  from {
-    opacity: 0;
-    transform: scale(0.85) translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
+        @keyframes popupShow {
+            from {
+                opacity: 0;
+                transform: scale(0.85) translateY(20px);
+            }
 
-/* Close */
-.popup-close {
-  position: absolute;
-  right: 15px;
-  top: 12px;
-  width: 38px;
-  height: 38px;
-  border: none;
-  border-radius: 50%;
-  background: #fff;
-  color: #333;
-  font-size: 25px;
-  cursor: pointer;
-  z-index: 5;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
-}
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
 
-/* Content */
-.popup-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
+        /* Close */
+        .popup-close {
+            position: absolute;
+            right: 15px;
+            top: 12px;
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 50%;
+            background: #fff;
+            color: #333;
+            font-size: 25px;
+            cursor: pointer;
+            z-index: 5;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        }
 
-/* Left Side */
-.popup-left {
-  padding: 50px 40px;
-  background: linear-gradient(135deg, #6b1d24, #9b3039);
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
+        /* Content */
+        .popup-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
 
-.popup-tag {
-  font-size: 14px;
-  margin-bottom: 15px;
-  color: #ffd98a;
-  font-weight: bold;
-}
+        /* Left Side */
+        .popup-left {
+            padding: 50px 40px;
+            background: linear-gradient(135deg, #6b1d24, #9b3039);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
 
-.popup-left h2 {
-  font-size: 36px;
-  line-height: 1.15;
-  margin: 0 0 15px;
-}
+        .popup-tag {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #ffd98a;
+            font-weight: bold;
+        }
 
-.popup-left p {
-  font-size: 15px;
-  line-height: 1.7;
-  opacity: 0.9;
-}
+        .popup-left h2 {
+            font-size: 36px;
+            line-height: 1.15;
+            margin: 0 0 15px;
+        }
 
-.popup-highlights {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 20px;
-  font-size: 14px;
-}
+        .popup-left p {
+            font-size: 15px;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
 
-/* Form */
-.popup-form-area {
-  padding: 40px;
-  background: #fff;
-}
+        .popup-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
 
-.popup-form-area h3 {
-  margin: 0 0 20px;
-  color: #6b1d24;
-  font-size: 25px;
-}
+        /* Form */
+        .popup-form-area {
+            padding: 40px;
+            background: #fff;
+        }
 
-.popup-form-area input,
-.popup-form-area select,
-.popup-form-area textarea {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 13px 15px;
-  margin-bottom: 12px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  outline: none;
-  font-size: 14px;
-  font-family: inherit;
-}
+        .popup-form-area h3 {
+            margin: 0 0 20px;
+            color: #6b1d24;
+            font-size: 25px;
+        }
 
-.popup-form-area input:focus,
-.popup-form-area select:focus,
-.popup-form-area textarea:focus {
-  border-color: #9b3039;
-}
+        .popup-form-area input,
+        .popup-form-area select,
+        .popup-form-area textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 15px;
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+        }
 
-.popup-form-area textarea {
-  resize: none;
-}
+        .popup-form-area input:focus,
+        .popup-form-area select:focus,
+        .popup-form-area textarea:focus {
+            border-color: #9b3039;
+        }
 
-/* Button */
-.popup-submit {
-  width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 8px;
-  background: #c68a2b;
-  color: #fff;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.3s;
-}
+        .popup-form-area textarea {
+            resize: none;
+        }
 
-.popup-submit:hover {
-  background: #a86f1d;
-  transform: translateY(-2px);
-}
+        /* Button */
+        .popup-submit {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #c68a2b;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
 
-/* Mobile */
-@media (max-width: 700px) {
+        .popup-submit:hover {
+            background: #a86f1d;
+            transform: translateY(-2px);
+        }
 
-  .popup-box {
-    width: 92%;
-    max-height: 90vh;
-    overflow-y: auto;
-  }
+        /* Mobile */
+        @media (max-width: 700px) {
 
-  .popup-content {
-    grid-template-columns: 1fr;
-  }
+            .popup-box {
+                width: 92%;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
 
-  .popup-left {
-    padding: 30px 25px;
-  }
+            .popup-content {
+                grid-template-columns: 1fr;
+            }
 
-  .popup-left h2 {
-    font-size: 28px;
-  }
+            .popup-left {
+                padding: 30px 25px;
+            }
 
-  .popup-highlights {
-    display: none;
-  }
+            .popup-left h2 {
+                font-size: 28px;
+            }
 
-  .popup-form-area {
-    padding: 25px;
-  }
-}
-</style>
+            .popup-highlights {
+                display: none;
+            }
 
-<script>
-function openBakeryPopup() {
-  document.getElementById("bakeryPopup").style.display = "flex";
-  document.body.style.overflow = "hidden";
-}
+            .popup-form-area {
+                padding: 25px;
+            }
+        }
+    </style>
 
-function closeBakeryPopup() {
-  document.getElementById("bakeryPopup").style.display = "none";
-  document.body.style.overflow = "";
-}
+    <script>
+        function openBakeryPopup() {
+            document.getElementById("bakeryPopup").style.display = "flex";
+            document.body.style.overflow = "hidden";
+        }
 
-/* Show popup after 5 seconds */
-setTimeout(function() {
-  openBakeryPopup();
-}, 5000);
+        function closeBakeryPopup() {
+            document.getElementById("bakeryPopup").style.display = "none";
+            document.body.style.overflow = "";
+        }
 
-/* Form submission */
-document.getElementById("bakeryForm").addEventListener("submit", function(e) {
-  e.preventDefault();
+        /* Show popup after 5 seconds */
+        setTimeout(function () {
+            openBakeryPopup();
+        }, 5000);
 
-  alert("Thank you! Our bakery team will contact you shortly.");
-  closeBakeryPopup();
-});
-</script>
+        /* Form submission */
+        document.getElementById("bakeryForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            alert("Thank you! Our bakery team will contact you shortly.");
+            closeBakeryPopup();
+        });
+    </script>
 
 
     <!-- Section Header -->
@@ -641,7 +624,7 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                             <p>premium ingredients and strict quality standards to ensure the perfect
                                                 taste in every bite.</p>
                                             <div class="d-flex align-items-center flex-row gspace-2 expertise-link">
-                                                <a href="./contact.html">Find Nearest Store</a>
+                                                <a href="team.html">Find Nearest Store</a>
                                                 <i class="fa-solid fa-circle-arrow-right"></i>
                                             </div>
                                         </div>
@@ -702,7 +685,7 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
             </div>
         </div>
 
-     
+
         <!-- Section Why Choose Us -->
         <div class="section">
             <div class="hero-container">
@@ -715,7 +698,8 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                     <div class="chooseus-spacer above"></div>
                                     <div class="chooseus-icon-layout">
                                         <div class="chooseus-icon">
-                                            <img src="/image/img/New folder/1.png" alt="Why Choose Us Icon" class="img-fluid">
+                                            <img src="/image/img/New folder/1.png" alt="Why Choose Us Icon"
+                                                class="img-fluid">
                                         </div>
                                     </div>
                                     <div class="chooseus-spacer below"></div>
@@ -724,7 +708,7 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                     <h4 class="chooseus-title">Fresh Bakery Products</h4>
                                     <p>Freshly baked pastries, puffs, breads, cookies, donuts, and more made daily.</p>
                                     <div class="link-wrapper">
-                                        <a href="service.html">Read More</a>
+                                        <a href="team.html">Read More</a>
                                         <i class="fa-solid fa-arrow-circle-right accent-color"></i>
                                     </div>
                                 </div>
@@ -735,7 +719,8 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                     <div class="chooseus-spacer above"></div>
                                     <div class="chooseus-icon-layout">
                                         <div class="chooseus-icon">
-                                            <img src="/image/img/New folder/2.png" alt="Why Choose Us Icon" class="img-fluid">
+                                            <img src="/image/img/New folder/2.png" alt="Why Choose Us Icon"
+                                                class="img-fluid">
                                         </div>
                                     </div>
                                     <div class="chooseus-spacer below"></div>
@@ -745,7 +730,7 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                     <p>Beautifully crafted cakes for birthdays, weddings, anniversaries, and all special
                                         occasions.</p>
                                     <div class="link-wrapper">
-                                        <a href="service.html">Read More</a>
+                                        <a href="team.html">Read More</a>
                                         <i class="fa-solid fa-arrow-circle-right accent-color"></i>
                                     </div>
                                 </div>
@@ -756,7 +741,8 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                     <div class="chooseus-spacer above"></div>
                                     <div class="chooseus-icon-layout">
                                         <div class="chooseus-icon">
-                                            <img src="./image/img/New folder/3.png" alt="Why Choose Us Icon" class="img-fluid">
+                                            <img src="./image/img/New folder/3.png" alt="Why Choose Us Icon"
+                                                class="img-fluid">
                                         </div>
                                     </div>
                                     <div class="chooseus-spacer below"></div>
@@ -766,7 +752,7 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                     <p>Convenient doorstep delivery and bulk orders for events, parties, and corporate
                                         functions.</p>
                                     <div class="link-wrapper">
-                                        <a href="service.html">Read More</a>
+                                        <a href="team.html">Read More</a>
                                         <i class="fa-solid fa-arrow-circle-right accent-color"></i>
                                     </div>
                                 </div>
@@ -806,7 +792,7 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                                 <h3 class="heading-xs">Passionate team, fresh baking, and exceptional
                                                     service every day.</h3>
                                                 <div class="link-wrapper">
-                                                    <a href="./contact.html">Let's Talk Strategy</a>
+                                                    <a href="team.html">Let's Talk Strategy</a>
                                                     <i class="fa-solid fa-circle-arrow-right"></i>
                                                 </div>
                                             </div>
@@ -826,8 +812,7 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                 <div class="hero-container">
                     <div class="guide-content animation-box anim-normal anim-delay-sm" data-animation="fade-up">
                         <div class="guide-video-container">
-                            <button class="request-loader"
-                                data-video="image/img/apkvid.mp4"><i
+                            <button class="request-loader" data-video="image/img/apkvid.mp4"><i
                                     class="fa-solid fa-play"></i></button>
                             <p>
                                 See our works
@@ -865,9 +850,10 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                         class="d-flex flex-row justify-content-between gspace-2 gspace-md-3 align-items-center">
                                         <div>
                                             <div class="service-icon-wrapper">
-                                                <div class="service-icon">
-                                                    <img src="/image/img/New folder/1.png" alt="Service Icon" class="img-fluid">
-                                                </div>
+                                                <a href="team.html"><div class="service-icon">
+                                                    <img src="/image/img/New folder/1.png" alt="Service Icon"
+                                                        class="img-fluid">
+                                                </div></a>
                                             </div>
                                         </div>
                                         <div class="service-title">
@@ -877,7 +863,7 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                     <p>
                                         Soft, delicious cakes for every celebration.
                                     </p>
-                                    <a href="contact.html" class="btn btn-accent">
+                                    <a href="team.html" class="btn btn-accent">
                                         <div class="btn-title">
                                             <span>View Details</span>
                                         </div>
@@ -889,15 +875,15 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                             </div>
                             <div class="col">
                                 <div class="card card-service animation-box anim-normal anim-delay-sm"
-                                    data-animation="fade-right" >
+                                    data-animation="fade-right">
                                     <div
-                                        class="d-flex flex-row justify-content-between gspace-2 gspace-md-3 align-items-center" >
-                                        <div >
+                                        class="d-flex flex-row justify-content-between gspace-2 gspace-md-3 align-items-center">
+                                        <div>
                                             <div class="service-icon-wrapper">
-                                                <div class="service-icon">
-                                                    <img src="/image/img/New folder/2.png"
-                                                        alt="Service Icon" class="img-fluid" >
-                                                </div>
+                                                <a href="team.html"><div class="service-icon">
+                                                    <img src="/image/img/New folder/2.png" alt="Service Icon"
+                                                        class="img-fluid">
+                                                </div></a>
                                             </div>
                                         </div>
                                         <div class="service-title">
@@ -906,7 +892,7 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                     </div>
                                     <p>Unique customized cakes made according to your ideas.
                                     </p>
-                                    <a href="contact.html" class="btn btn-accent">
+                                    <a href="team.html" class="btn btn-accent">
                                         <div class="btn-title">
                                             <span>View Details</span>
                                         </div>
@@ -923,9 +909,10 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                         class="d-flex flex-row justify-content-between gspace-2 gspace-md-3 align-items-center">
                                         <div>
                                             <div class="service-icon-wrapper">
-                                                <div class="service-icon">
-                                                    <img src="/image/img/New folder/6.png" alt="Service Icon" class="img-fluid">
-                                                </div>
+                                                <a href="team.html"><div class="service-icon">
+                                                    <img src="/image/img/New folder/6.png" alt="Service Icon"
+                                                        class="img-fluid">
+                                                </div></a>
                                             </div>
                                         </div>
                                         <div class="service-title">
@@ -935,7 +922,7 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                     <p>
                                         Make birthdays unforgettable with beautiful cakes
                                     </p>
-                                    <a href="contact.html" class="btn btn-accent">
+                                    <a href="team.html" class="btn btn-accent">
                                         <div class="btn-title">
                                             <span>View Details</span>
                                         </div>
@@ -952,9 +939,10 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                         class="d-flex flex-row justify-content-between gspace-2 gspace-md-3 align-items-center">
                                         <div>
                                             <div class="service-icon-wrapper">
-                                                <div class="service-icon">
-                                                    <img src="/image/img/New folder/5.png" alt="Service Icon" class="img-fluid">
-                                                </div>
+                                                <a href="team.html"><div class="service-icon">
+                                                    <img src="/image/img/New folder/5.png" alt="Service Icon"
+                                                        class="img-fluid">
+                                                </div></a>
                                             </div>
                                         </div>
                                         <div class="service-title">
@@ -964,7 +952,7 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                     <p>
                                         Elegant cakes for special milestones.
                                     </p>
-                                    <a href="contact.html" class="btn btn-accent">
+                                    <a href="team.html" class="btn btn-accent">
                                         <div class="btn-title">
                                             <span>View Details</span>
                                         </div>
@@ -981,9 +969,10 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                         class="d-flex flex-row justify-content-between gspace-2 gspace-md-3 align-items-center">
                                         <div>
                                             <div class="service-icon-wrapper">
-                                                <div class="service-icon">
-                                                    <img src="/image/img/New folder/7.png" alt="Service Icon" class="img-fluid">
-                                                </div>
+                                                <a href="team.html"><div class="service-icon">
+                                                    <img src="/image/img/New folder/7.png" alt="Service Icon"
+                                                        class="img-fluid">
+                                                </div></a>
                                             </div>
                                         </div>
                                         <div class="service-title">
@@ -992,7 +981,7 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                     </div>
                                     <p>Fresh and fluffy doughnuts.
                                     </p>
-                                    <a href="contact.html" class="btn btn-accent">
+                                    <a href="team.html" class="btn btn-accent">
                                         <div class="btn-title">
                                             <span>View Details</span>
                                         </div>
@@ -1009,9 +998,10 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                         class="d-flex flex-row justify-content-between gspace-2 gspace-md-3 align-items-center">
                                         <div>
                                             <div class="service-icon-wrapper">
-                                                <div class="service-icon">
-                                                    <img src="/image/img/New folder/8.png" alt="Service Icon" class="img-fluid">
-                                                </div>
+                                                <a href="team.html"><div class="service-icon">
+                                                    <img src="/image/img/New folder/8.png" alt="Service Icon"
+                                                        class="img-fluid">
+                                                </div></a>
                                             </div>
                                         </div>
                                         <div class="service-title">
@@ -1020,7 +1010,7 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                     </div>
                                     <p>Crispy and delicious baked cookies.
                                     </p>
-                                    <a href="contact.html" class="btn btn-accent">
+                                    <a href="team.html" class="btn btn-accent">
                                         <div class="btn-title">
                                             <span>View Details</span>
                                         </div>
@@ -1033,7 +1023,7 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                         </div>
                     </div>
                     <div class="service-link-footer">
-                        <p>Premium Pastries, Unforgettable Taste.<a href="contact.html">Order Now</a></p>
+                        <p>Premium Pastries, Unforgettable Taste.<a href="team.html">Order Now</a></p>
                     </div>
                 </div>
             </div>
@@ -1316,13 +1306,16 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                                     </div> -->
                                                     <div class="d-flex flex-column">
                                                         <span class="profile-name">ABHISHEK B S</span>
-                                                       
+
                                                     </div>
                                                 </div>
                                                 <i class="fa-solid fa-3x fa-quote-right accent-color"></i>
                                             </div>
                                             <p class="testimonial-description">
-                                                "We had a wonderful experience at Amma Pastry Karnataka! The staff welcomed us warmly and made us feel good. A special thanks to Ms.VINUTHA for her detailed explanation about fondant cakes, her patience and knowledge truly made our visit great. Keep up the great work!"
+                                                "We had a wonderful experience at Amma Pastry Karnataka! The staff
+                                                welcomed us warmly and made us feel good. A special thanks to Ms.VINUTHA
+                                                for her detailed explanation about fondant cakes, her patience and
+                                                knowledge truly made our visit great. Keep up the great work!"
 
                                             </p>
                                         </div>
@@ -1338,16 +1331,17 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                             </div>
                                             <div class="d-flex flex-row align-items-center justify-content-between">
                                                 <div class="d-flex flex-row gspace-2">
-                                                    
+
                                                     <div class="d-flex flex-column">
                                                         <span class="profile-name">Rakshith Gowda</span>
-                                                        
+
                                                     </div>
                                                 </div>
                                                 <i class="fa-solid fa-3x fa-quote-right accent-color"></i>
                                             </div>
                                             <p class="testimonial-description">
-                                               A very nice place you get a variety of options. They have one of the best cookies and cakes. Please do consider visiting the place.
+                                                A very nice place you get a variety of options. They have one of the
+                                                best cookies and cakes. Please do consider visiting the place.
                                             </p>
                                         </div>
                                     </div>
@@ -1362,16 +1356,19 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                             </div>
                                             <div class="d-flex flex-row align-items-center justify-content-between">
                                                 <div class="d-flex flex-row gspace-2">
-                                                    
+
                                                     <div class="d-flex flex-column">
                                                         <span class="profile-name">shiva prasad</span>
-                                                       
+
                                                     </div>
                                                 </div>
                                                 <i class="fa-solid fa-3x fa-quote-right accent-color"></i>
                                             </div>
                                             <p class="testimonial-description">
-                                                Really good place for cakes or pastries for birthday occasions it might be a bit costly if you choose design cakes but the quality is amazing I highly recommend this place the store at Annapoorneswari Nagar, Nagharbhavi.
+                                                Really good place for cakes or pastries for birthday occasions it might
+                                                be a bit costly if you choose design cakes but the quality is amazing I
+                                                highly recommend this place the store at Annapoorneswari Nagar,
+                                                Nagharbhavi.
                                             </p>
                                         </div>
                                     </div>
@@ -1386,16 +1383,20 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                             </div>
                                             <div class="d-flex flex-row align-items-center justify-content-between">
                                                 <div class="d-flex flex-row gspace-2">
-                                                    
+
                                                     <div class="d-flex flex-column">
                                                         <span class="profile-name">Harshitha Gowda</span>
-                                                     
+
                                                     </div>
                                                 </div>
                                                 <i class="fa-solid fa-3x fa-quote-right accent-color"></i>
                                             </div>
                                             <p class="testimonial-description">
-                                                Amma's is our go-to for celebrations! We grabbed a blueberry pastry and a chocolate cake for a friend's birthday. The pastries were delicious, super moist, and creamy, and the prices are unbeatable for such good quality and freshness. You always find something for everyone, and the staff (at this outlet) were quick and helpful!
+                                                Amma's is our go-to for celebrations! We grabbed a blueberry pastry and
+                                                a chocolate cake for a friend's birthday. The pastries were delicious,
+                                                super moist, and creamy, and the prices are unbeatable for such good
+                                                quality and freshness. You always find something for everyone, and the
+                                                staff (at this outlet) were quick and helpful!
                                             </p>
                                         </div>
                                     </div>
@@ -1413,13 +1414,16 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
 
                                                     <div class="d-flex flex-column">
                                                         <span class="profile-name">supriya bs</span>
-                                                        
+
                                                     </div>
                                                 </div>
                                                 <i class="fa-solid fa-3x fa-quote-right accent-color"></i>
                                             </div>
                                             <p class="testimonial-description">
-                                               We recently customized a chocolate almond cake, and it turned out really well. The packing was excellent—very well organized and secure, ensuring the cake didn’t get spoiled. The staff was very polite, delivery was on time, and the taste was delicious. Overall, a great experience😊
+                                                We recently customized a chocolate almond cake, and it turned out really
+                                                well. The packing was excellent—very well organized and secure, ensuring
+                                                the cake didn’t get spoiled. The staff was very polite, delivery was on
+                                                time, and the taste was delicious. Overall, a great experience😊
                                             </p>
                                         </div>
                                     </div>
@@ -1434,21 +1438,24 @@ document.getElementById("bakeryForm").addEventListener("submit", function(e) {
                                             </div>
                                             <div class="d-flex flex-row align-items-center justify-content-between">
                                                 <div class="d-flex flex-row gspace-2">
-                                                    
+
                                                     <div class="d-flex flex-column">
                                                         <span class="profile-name">Arjun T R</span>
-                                                       
+
                                                     </div>
                                                 </div>
                                                 <i class="fa-solid fa-3x fa-quote-right accent-color"></i>
                                             </div>
                                             <p class="testimonial-description">
-                                               Another thing I really like about this place is their cream buns—they come in vanilla, strawberry, and blueberry flavors, and all of them are delicious. It’s a classic spot that has maintained its charm over time.
-The bread here is also excellent—fresh, soft, and of great quality, which really adds to the overall experience.
+                                                Another thing I really like about this place is their cream buns—they
+                                                come in vanilla, strawberry, and blueberry flavors, and all of them are
+                                                delicious. It’s a classic spot that has maintained its charm over time.
+                                                The bread here is also excellent—fresh, soft, and of great quality,
+                                                which really adds to the overall experience.
                                             </p>
                                         </div>
                                     </div>
-                               
+
                                 </div>
                             </div>
                         </div>
@@ -1716,21 +1723,23 @@ The bread here is also excellent—fresh, soft, and of great quality, which real
         </div> -->
     </main>
 
- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-<div class="floating-social">
-    <a href="https://wa.me/919876543210" target="_blank" class="whatsapp" aria-label="WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+    <div class="floating-social">
+        <a href="https://wa.me/918217828087" target="_blank" class="whatsapp" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
 
-    <a href="https://www.instagram.com/apksince_2009?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="instagram" aria-label="Instagram">
-        <i class="fab fa-instagram"></i>
-    </a>
+        <a href="https://www.instagram.com/apksince_2009?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+            target="_blank" class="instagram" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
 
-    <a href="https://www.facebook.com/profile.php?id=61587201188244" target="_blank" class="facebook" aria-label="Facebook">
-        <i class="fab fa-facebook-f"></i>
-    </a>
-</div>
+        <a href="https://www.facebook.com/profile.php?id=61587201188244" target="_blank" class="facebook"
+            aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+    </div>
 
     <!-- Section Footer -->
     <footer>
@@ -1786,31 +1795,7 @@ The bread here is also excellent—fresh, soft, and of great quality, which real
                                             <li>+91 990 298 3943</li>
                                             <li>147, Health Layout, Sunkadakatte, Bengaluru, Karnataka 560091</li>
                                         </ul>
-                                        <div class="d-flex flex-column gspace-1">
-                                            <h4 class="heading-xs">Social Media</h4>
-                                            <div class="social-container">
-                                                <div class="social-item-wrapper">
-                                                    <a href="https://www.facebook.com/profile.php?id=61587201188244" class="social-item">
-                                                        <i class="fa-brands fa-facebook"></i>
-                                                    </a>
-                                                </div>
-                                                <!-- <div class="social-item-wrapper">
-                                                    <a href="https://youtube.com" class="social-item">
-                                                        <i class="fa-brands fa-youtube"></i>
-                                                    </a>
-                                                </div> -->
-                                                <div class="social-item-wrapper">
-                                                    <a href="https://www.instagram.com/apksince_2009?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="social-item">
-                                                        <i class="fa-brands fa-instagram"></i>
-                                                    </a>
-                                                </div>
-                                                <!-- <div class="social-item-wrapper">
-                                                    <a href="https://linkedin.com" class="social-item">
-                                                        <i class="fa-brands fa-linkedin"></i>
-                                                    </a>
-                                                </div> -->
-                                            </div>
-                                        </div>
+
                                     </div>
                                 </div>
                             </div>
